@@ -8,7 +8,7 @@ public class Card {
     /*
     CARD
     This class represents an individual card
-    in the databse.
+    in the database.
 
     Here, I could have made multiple overloaded
     constructors, which would allow me to consider
@@ -22,6 +22,15 @@ public class Card {
     Commit 2: added the toData function for
     ease of converting card into a readable/writeable
     format
+
+    Commit 5 (schedule feature):
+    in order to stay in compliance with integer
+    ordering, I chose to make the accessor method for
+    Card return an integer. Combined with the diagnostic
+    implemented in main, this ensures damage remains an
+    integer that can be used by sorting methods
+    (also, damage works better as an integer, makes less
+    sense to have damage be a string)
      */
     public Card(String cN, String cT, String cD,
                 String cS, String cV) {
@@ -39,8 +48,8 @@ public class Card {
     public String getCardType() {
         return cardType;
     }
-    public String getCardDamage() {
-        return cardDamage;
+    public int getCardDamage() {
+        return Integer.parseInt(cardDamage);
     }
     public String getCardSet() {
         return cardSet;
