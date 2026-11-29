@@ -23,6 +23,7 @@ Data Storage: plaintext file 'data.txt' <br>
 
 
 <h4>How to Download and Run</h4>
+This project is built and run in IntelliJ IDEA, and should be run as such. Please run it from IntelliJ using the steps below.<br>
 Prerequisites: IntelliJ IDEA (community version is okay), and a JDK version 26.0.1 or newer (prior versions are untested and may not work) <br>
 1. Open IntelliJ IDEA. <br>
    - If you are on the welcome screen, click "Get from VCS" <br>
@@ -45,9 +46,11 @@ Prerequisites: IntelliJ IDEA (community version is okay), and a JDK version 26.0
       -> Select the run config for the main file <br>
       -> Working dir should be the project root <br>
         ->> Points elsewhere, then change it and click OK <br>
-<h4>Example Input: </h4>
+<h4>Example Output:</h4>
+<img src="Screenshot 2026-11-29 184501.png alt="Example Output" width="400">
+(typed values: Name: Pikachu, Type: Electric, Damage: 40, Variant: Unlimited, Set: Base Set)
+For the schedule feature use the Sort by dropdown to sort by Name or Damage, Add and Del are disabled while sorted and choose None to re-enable them.
 
-      
 
 <h4>Roadmap:</h4>
 <li>
