@@ -2,6 +2,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
 import java.io.*;
+import java.awt.color.*;
 /*
 Main class
 
@@ -37,6 +38,16 @@ public static void main(String[] args) {
     //if implemented in the future
     SwingUtilities.invokeLater(() -> {
         //basic initialization and component creation
+
+        //create colors
+        //this pallet was created using coolors.co
+        Color thistle = new Color(226, 207,234);
+        Color lavenderPurple = new Color(160,108,213);
+        Color deepLilac = new Color(98,71,170);
+        Color deepSpaceBlue = new Color(16,43,63);
+        Color evergreen = new Color(6,6,38);
+        //create colors - end
+
        Components.frame = new JFrame("Pokemon Database");
         Components.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         Components.frame.setLayout(new BorderLayout());
@@ -44,35 +55,64 @@ public static void main(String[] args) {
 
 
         Components.panel = new JPanel(new FlowLayout());
+        Components.panel.setBackground(deepSpaceBlue);
         Components.lowerPanel = new JPanel(new FlowLayout());
+        Components.lowerPanel.setBackground(deepSpaceBlue);
 
         Components.nameLabel = new JLabel("Name: ");
+        Components.nameLabel.setForeground(thistle);
         Components.typeLabel = new JLabel("Type: ");
+        Components.typeLabel.setForeground(thistle);
         Components.damageLabel = new JLabel("Damage: ");
+        Components.damageLabel.setForeground(thistle);
         Components.setLabel = new JLabel("Set: ");
+        Components.setLabel.setForeground(thistle);
         Components.variantLabel = new JLabel("Variant: ");
+        Components.variantLabel.setForeground(thistle);
 
         Components.notifyUserOfProblems = new JLabel("Any errors will appear here!");
+        Components.notifyUserOfProblems.setForeground(Color.CYAN);
 
         Components.sortingComboLabel = new JLabel("Sort by:");
+        Components.sortingComboLabel.setForeground(thistle);
 
         Components.nameField = new JTextField();
         Components.nameField.setColumns(5);
+        Components.nameField.setBackground(deepSpaceBlue);
+        Components.nameField.setForeground(thistle);
         Components.typeField = new JTextField();
         Components.typeField.setColumns(5);
+        Components.typeField.setBackground(deepSpaceBlue);
+        Components.typeField.setForeground(thistle);
         Components.damageField = new JTextField();
         Components.damageField.setColumns(5);
+        Components.damageField.setBackground(deepSpaceBlue);
+        Components.damageField.setForeground(thistle);
         Components.setField = new JTextField();
         Components.setField.setColumns(5);
+        Components.setField.setBackground(deepSpaceBlue);
+        Components.setField.setForeground(thistle);
         Components.variantField = new JTextField();
         Components.variantField.setColumns(5);
+        Components.variantField.setBackground(deepSpaceBlue);
+        Components.variantField.setForeground(thistle);
+
 
         String[] sortableOptions = {"None", "Name", "Damage"};
         Components.sortingComboBox = new JComboBox<>(sortableOptions);
 
+
+
         DefaultListModel<String> model = new DefaultListModel<>();
         Components.cardsList = new JList<>(model);
         JScrollPane scrollPane = new JScrollPane(Components.cardsList);
+        Components.cardsList.setBackground(evergreen);
+        Components.cardsList.setForeground(thistle);
+        Components.cardsList.setSelectionBackground(thistle);
+        Components.cardsList.setSelectionForeground(evergreen);
+
+
+
         //basic initialization and component creation - end
 
         //load at start
@@ -95,6 +135,8 @@ public static void main(String[] args) {
 
         //buttons and listeners
         Components.addButton = new JButton("Add");
+        Components.addButton.setBackground(deepLilac);
+        Components.addButton.setForeground(thistle);
         Components.addButton.addActionListener(e -> {
             Components.notifyUserOfProblems.setText("");
             String name = Components.nameField.getText();
@@ -183,6 +225,8 @@ public static void main(String[] args) {
 
 
         Components.removeButton = new JButton("Del");
+        Components.removeButton.setBackground(deepLilac);
+        Components.removeButton.setForeground(thistle);
         Components.removeButton.addActionListener(e -> {
             int selectedIndex = Components.cardsList.getSelectedIndex();
             if (selectedIndex != -1){
@@ -227,6 +271,8 @@ public static void main(String[] args) {
         what they need to themselves
          */
         Components.saveButton = new JButton("Save");
+        Components.saveButton.setBackground(deepLilac);
+        Components.saveButton.setForeground(thistle);
         Components.saveButton.addActionListener(e -> {
             try (PrintWriter out = new PrintWriter(new FileOutputStream("src/data.txt"))) {
                 for (int i = 0; i < container.size(); i++) {
@@ -248,6 +294,8 @@ public static void main(String[] args) {
 
 
         Components.loadButton = new JButton("Load");
+        Components.loadButton.setBackground(deepLilac);
+        Components.loadButton.setForeground(thistle);
         Components.loadButton.addActionListener(e -> {
             ArrayList<String> blueprintOfCards = new ArrayList<>();
             try (BufferedReader in = new BufferedReader(new FileReader("src/data.txt"))) {
