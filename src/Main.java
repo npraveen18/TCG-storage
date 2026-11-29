@@ -20,9 +20,18 @@ the data file, data.txt
 
 Commit 4: Made the app load up the content in the data.txt
 file on app startup.
+
+Commit 5: added display model sorting based on: None, Name, and Damage
+includes implementation of sortingComboBox, and a method
+at the bottom which sorts the display model. Also added notifyUserOfProblems
+functionality - this notifies the user if they entered something
+incorrectly, or something is not functioning as intended.
+This is implemented as a standard label, and positioned after
+any area of confusion/correction.
  */
+static String sortBy = "";
+static ArrayList<Card> container = new ArrayList<>();
 public static void main(String[] args) {
-    ArrayList<Card> container = new ArrayList<>();
     //Use an EDT to handle UI stuff. This
     //helps future-proof this by adding room for threading
     //if implemented in the future
@@ -43,6 +52,9 @@ public static void main(String[] args) {
         Components.setLabel = new JLabel("Set: ");
         Components.variantLabel = new JLabel("Variant: ");
 
+        Components.notifyUserOfProblems = new JLabel("Any errors will appear here!");
+
+        Components.sortingComboLabel = new JLabel("Sort by:");
 
         Components.nameField = new JTextField();
         Components.nameField.setColumns(5);
@@ -54,6 +66,9 @@ public static void main(String[] args) {
         Components.setField.setColumns(5);
         Components.variantField = new JTextField();
         Components.variantField.setColumns(5);
+
+        String[] sortableOptions = {"None", "Name", "Damage"};
+        Components.sortingComboBox = new JComboBox<>(sortableOptions);
 
         DefaultListModel<String> model = new DefaultListModel<>();
         Components.cardsList = new JList<>(model);
@@ -69,21 +84,19 @@ public static void main(String[] args) {
                 input = in.readLine();
             }
         } catch (IOException e) {
-            //logic for this explained below
-            System.out.println("Failed to load at start");
+            //this only fires at the start if data.txt isn't present, which should resolve during a save
         }
         for (int i = 0; i < presentWhileStart.size(); i++) {
             String[] currentItem = presentWhileStart.get(i).split(",");
             container.add(new Card(currentItem[0], currentItem[1], currentItem[2], currentItem[3], currentItem[4]));
         }
-        for (int i = 0; i < container.size(); i++) {
-            model.addElement(container.get(i).toString());
-        }
+        fillModelWithToString(container, model);
         //load at start - end
 
         //buttons and listeners
         Components.addButton = new JButton("Add");
         Components.addButton.addActionListener(e -> {
+            Components.notifyUserOfProblems.setText("");
             String name = Components.nameField.getText();
             String type = Components.typeField.getText();
             String damage = Components.damageField.getText();
@@ -97,17 +110,55 @@ public static void main(String[] args) {
             This is error-handling - errors in input
             are "caught" and not allowed to manifest
             in the actual database.
+
              */
             if (!name.equals("") && !type.equals("") && !damage.equals("")){
                 String set = Components.setField.getText();
                 if (set.equals("")){
                     set = "Unknown";
+                    Components.notifyUserOfProblems.setText("Set or Variant Empty - set to Unknown");
                 }
                 String variant = Components.variantField.getText();
                 if (variant.equals("")) {
                     variant = "Unknown";
+                    Components.notifyUserOfProblems.setText("Set or Variant Empty - set to Unknown");
                 }
-                Card cardToAdd = new Card(name, type, damage, set, variant);
+
+                int convertDamageToInt = 0;
+                try {
+                    convertDamageToInt = Integer.parseInt(damage);
+                } catch (NumberFormatException ex) {
+                    Components.notifyUserOfProblems.setText("Damage isn't an integer - set to 0");
+                }
+                damage = "" + Math.abs(convertDamageToInt); //prevent negative damage values here
+
+                /*
+                We add a diagnostic here to make sure none of the
+                entries have commas in them - this could lead to the app
+                breaking when loading. I chose to truncate the input at
+                the comma, (or if the user enters the comma first, set it
+                to be unknown). This allows load to correctly create the
+                card objects based on what the string contains, and will
+                not interfere with the comma system that denotes
+                different parameters of the object. This is done for
+                simplicity's sake. The code loops over the inputs,
+                checks for problematic scenarios, and fixes them
+                accordingly.
+                 */
+                String[] inputs = {name, type, damage, set, variant};
+                for (int i = 0; i < inputs.length; i++) {
+                    if (inputs[i].contains(",")) {
+                        if (inputs[i].indexOf(",") == 0) {
+                            inputs[i] = "Unknown";
+                        }
+                        else {
+                            inputs[i] = inputs[i].substring(0,inputs[i].indexOf(","));
+                        }
+                        Components.notifyUserOfProblems.setText("Entries cannot contain commas! Fixed Appropriately");
+                    }
+                }
+
+                Card cardToAdd = new Card(inputs[0], inputs[1], inputs[2], inputs[3], inputs[4]);
                 /*
                 This is why I chose to give Card a toString. Having a string
                 representation of the card allows me to skip dealing with
@@ -123,6 +174,10 @@ public static void main(String[] args) {
                 Components.damageField.setText("");
                 Components.setField.setText("");
                 Components.variantField.setText("");
+
+            }
+            else {
+                Components.notifyUserOfProblems.setText("Empty Critical Input (Name, Type, or Damage)");
             }
         });
 
@@ -136,12 +191,37 @@ public static void main(String[] args) {
             }
         });
 
+        Components.sortingComboBox.addActionListener(e -> {
+            sortBy = (String) Components.sortingComboBox.getSelectedItem();
+            /*
+            This may seem like a slightly strange addition, but you
+            cannot add or delete anything when the list is sorted.
+            This is just for safety, as there can be hiccups with indexes
+            where stuff is put into the wrong place when it is sorted,
+            or incorrect items being removed from the item lists.
+            While it is possible to mitigate this, I chose to just
+            use a simpler method, and instruct the user about said method.
+            To prevent this, I chose to lock the buttons, and unlock
+            them when it is no longer sorted.
+             */
+            if (!sortBy.equals("None")){
+                Components.removeButton.setEnabled(false);
+                Components.addButton.setEnabled(false);
+            }
+            else {
+                Components.removeButton.setEnabled(true);
+                Components.addButton.setEnabled(true);
+            }
+            sortDefaultModelBySelectedType(model);
+
+        });
+
         /*
         This controls the save feature. I chose, instead
         of making the card object serializable, to convert
         the contents of each card into a string format,
-        then (later) reconstruct the cards by reading the
-        data file line by line (now done). I did
+        then reconstruct the cards by reading the
+        data file line by line. I did
         this because I feel it is easier to do, and if need
         be the user can go into the data.txt file and edit
         what they need to themselves
@@ -162,7 +242,7 @@ public static void main(String[] args) {
                 can be ignored up to a certain point (though, saving
                 IS still a very important feature)
                  */
-                System.out.println("cannot find file data.txt for saving");
+                Components.notifyUserOfProblems.setText("Save Failed!");
             }
         });
 
@@ -184,13 +264,13 @@ public static void main(String[] args) {
                 it overall looks cleaner when the items loaded in
                 are the only ones populating the display, as opposed
                 to populating on top of unsaved cards that the user has
-                added. If the user wises to add cards, they can just
+                added. If the user wishes to add cards, they can just
                 load, add their cards, then save.
                  */
                 container.clear();
                 model.clear();
             } catch (Exception ex) {
-                 System.out.println("failed to load data");
+                Components.notifyUserOfProblems.setText("Load Failed!");
             }
 
             /*
@@ -205,9 +285,16 @@ public static void main(String[] args) {
                 container.add(new Card(splitData[0], splitData[1], splitData[2], splitData[3], splitData[4]));
             }
 
-            for (int i = 0; i < container.size(); i++) {
-                model.addElement(container.get(i).toString());
-            }
+            fillModelWithToString(container, model);
+
+            /*
+            Here, I did this because if we load while a sort is already selected,
+            the dropdown will display the wrong sort, as the contents in the
+            list are currently unsorted, and if damage was selected, for instance,
+            it would be showing incorrect information. To fix this, we will hard
+            set the index back to 0 any time the user calls load
+             */
+            Components.sortingComboBox.setSelectedIndex(0);
         });
 
 
@@ -229,6 +316,9 @@ public static void main(String[] args) {
 
         Components.lowerPanel.add(Components.saveButton);
         Components.lowerPanel.add(Components.loadButton);
+        Components.lowerPanel.add(Components.sortingComboLabel);
+        Components.lowerPanel.add(Components.sortingComboBox);
+        Components.lowerPanel.add(Components.notifyUserOfProblems);
 
         /*
         Here, I could have used any layout in order
@@ -250,4 +340,49 @@ public static void main(String[] args) {
 
     });
 }
+
+/*
+This helper determines what the correct sort to be used
+is, and populates the model with the string output
+that is necessary for display after sorting.
+ */
+public static void sortDefaultModelBySelectedType (DefaultListModel<String> m) {
+    if (sortBy.equals("None")) {
+        fillModelWithToString(container, m);
+    }
+    /*
+    Here is a bit of a convoluted process. I needed to figure out a way to
+    sort Card objects, and preferably simply to reduce complexity. I knew
+    ArrayLists had a sort method, so I found a method that would work
+    with objects of ArrayLists as opposed to primitives. Using a clone of
+    container, I use the sort method with a comparator to compare the
+    names (or damage below), and re-order the clone based on this. This
+    allows me to keep the original list intact, and perform operations
+    on the clone. This allows me to have a way to display the ordered
+    form that the user requested.
+     */
+    else if (sortBy.equals("Name")){
+        ArrayList<Card> containerDuplicateNameSort = (ArrayList<Card>) container.clone();
+        containerDuplicateNameSort.sort(Comparator.comparing(Card::getCardName));
+        fillModelWithToString(containerDuplicateNameSort, m);
+    }
+    else if (sortBy.equals("Damage")) {
+        ArrayList<Card> containerDuplicateDmgSort = (ArrayList<Card>) container.clone();
+        containerDuplicateDmgSort.sort(Comparator.comparingInt(Card::getCardDamage));
+        fillModelWithToString(containerDuplicateDmgSort, m);
+    }
+}
+
+/*
+This helper loops through the container of Card objects, and fills the model
+with the toString of all the cards.
+ */
+public static void fillModelWithToString (ArrayList<Card> listToConvert, DefaultListModel<String> m) {
+    m.clear();
+    for (int i = 0; i < listToConvert.size(); i++) {
+        m.addElement(listToConvert.get(i).toString());
+    }
+}
+
+
 

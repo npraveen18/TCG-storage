@@ -4,6 +4,7 @@ import javax.swing.JPanel;
 import javax.swing.JList;
 import javax.swing.JTextField;
 import javax.swing.JLabel;
+import javax.swing.JComboBox;
 
 
 /*
@@ -25,6 +26,10 @@ save/load bar, and also added the save button
 
 Commit 3: added the loadButton, which will act
 as the method as to which the user uses to save
+
+Commit 5: added sortingComboBox which contains
+all of the sorting options (schedule feature)
+also added notifyUserOfProblems label
  */
 public class Components {
     public static JTextField nameField;
@@ -47,6 +52,11 @@ public class Components {
     public static JLabel damageLabel;
     public static JLabel setLabel;
     public static JLabel variantLabel;
+
+    public static JComboBox<String> sortingComboBox;
+    public static JLabel sortingComboLabel;
+
+    public static JLabel notifyUserOfProblems;
 
     public static JFrame frame;
     public static JPanel panel;
