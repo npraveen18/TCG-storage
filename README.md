@@ -23,7 +23,29 @@ Data Storage: plaintext file 'data.txt' <br>
 
 
 <h4>How to Download and Run</h4>
-to do
+Prerequisites: IntelliJ IDEA (community version is okay), and a JDK version 26.0.1 or newer (prior versions are untested and may not work) <br>
+1. Open IntelliJ IDEA. <br>
+   - If you are on the welcome screen, click "Get from VCS" <br>
+   - If you are already in a project, at the top click File > New > Project from Version Control <br>
+2. In the URL box paste the repo URL, which can be copied from the home page of this repo under 'Code' <br>
+3. Choose the folder you would like to copy the repo into <br>
+4. In the Project panel on the left, open src, then open Main.java <br>
+5. Click the run button at the top of the screen (should be a green play button) <br>
+
+<h4>Not working?: Possible Issues </h4>
+   - Set the Java version <br>
+      -> File > Project Structure > Project <br>
+      -> set SDK to Java version 26.0.1 or newer, if none listed click SDK dropdown, choose Add SDK > Download JDK (26.0.1           or newer) and click download <br>
+      -> Set language level to match the SDK <br>
+      -> Click OK <br><br>
+   - Make sure the src folder is marked as sources. If it shows any errors or doesn't have a Java icon then right-click and 
+     mark directory as sources root <br><br>
+   - Check working directory <br>
+      -> Go to Run > Edit Configurations <br>
+      -> Select the run config for the main file <br>
+      -> Working dir should be the project root <br>
+        ->> Points elsewhere, then change it and click OK <br>
+      
 
 <h4>Roadmap:</h4>
 <li>
