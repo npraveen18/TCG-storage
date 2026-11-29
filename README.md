@@ -45,6 +45,8 @@ Prerequisites: IntelliJ IDEA (community version is okay), and a JDK version 26.0
       -> Select the run config for the main file <br>
       -> Working dir should be the project root <br>
         ->> Points elsewhere, then change it and click OK <br>
+<h4>Example Input: </h4>
+
       
 
 <h4>Roadmap:</h4>
