@@ -1,4 +1,6 @@
 # Project Name: TCG-storage Pokemon Database
+<h4>One Line Summary</h4>
+A Java Swing app that lets you add, delete, sort, save, and reload Pokémon cards in a simple, easy-to-run and use database backed by a plain-text file.
 <h4>The Problem:</h4>
 Trading card games are very popular, especially games like Pokémon or MTG, and have always been interesting to me. Unfortunately, when you have hundreds or thousands of cards it can be exceedingly difficult to keep track of the ones you have. It can also be a little scary taking the cards out if for some reason you need to look through them, especially when you have rarer cards that you would rather keep sealed away as to prevent damage. This can be quite an inconvenience for those who it matters to. As a result, I aim to make a small, easy-to-run app, which can store their cards on their computer instead of having to deal with the hassle of physical
 cards.
@@ -18,7 +20,30 @@ Data Storage: plaintext file 'data.txt' <br>
 to do
 
 <h4>Roadmap:</h4>
-
+<li>
+ <label><input type="checkbox">Make basic output that allows you to add the cards to a list</label>
+</li>
+<li>
+ <label><input type="checkbox">Implement saving, such that content is saved when 'save' is clicked</label>
+</li>
+<li>
+ <label><input type="checkbox">Implement loading, such that content is loaded when 'load' is clicked</label>
+</li>
+<li>
+ <label><input type="checkbox">Implement loading on app startup</label>
+</li>
+<li>
+ <label><input type="checkbox">Implement sorting (schedule feature)</label>
+</li>
+<li>
+ <label><input type="checkbox">Implement design features, specifically color/UI upgrades</label>
+</li>
+<li>
+ <label><input type="checkbox">(Future) More detailed card view</label>
+</li>
+<li>
+ <label><input type="checkbox">(Future) More sorting methods</label>
+</li>
 
 <h4>Demo:</h4>
 <a href = "https://youtu.be/GNxpEDGELO0?si=kwxs50XP0bSGIxF-">Link</a>
