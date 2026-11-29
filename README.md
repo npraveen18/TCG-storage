@@ -6,7 +6,13 @@ Trading card games are very popular, especially games like Pokémon or MTG, and 
 cards.
 
 <h4>How it works: </h4>
-to do
+The app uses two copies of the card list. "container" acts as the main storage unit that holds the real data, while "model"
+is a list of strings that acts as the on-screen content for the JList displays. Upon startup, the data file 'data.txt' is read by a BufferedReader, which populates "containter" and "model" with the contents of the file. Add checks the input (name, type, damage required, set and variant optional) and adds it to both "container" and "model". Del removes the selected index from both. Save writes each card's toData() into data.txt using a PrintWriter, replacing the old contents. Load, similar to startup, reads data.txt from a file and populates the "model" and "container" using BufferedReader. Sort (the dropdown menu) is the schedule feature which allows the content displayed by model to be sorted by either Name or Damage, or not sorted at all. <br>
+<h5>Main Files</h5>
+Main.java - UI, button logic, sort and display helpers
+data.txt - actual stored data from user
+Card.java - card data, and toString/toData
+Components.java - the swing components
 <img src="System Diagram-1.png" alt="A descriptive summary of the image" width="250">
 <br>
 <h4>Tech Stack</h4>
