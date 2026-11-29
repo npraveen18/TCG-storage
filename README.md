@@ -1,8 +1,88 @@
-# TCG-storage
-Repo for final project for CS193
+# Project Name: TCG-storage Pokemon Database
+<h4>The Problem:</h4>
+Trading card games are very popular, especially games like Pokémon or MTG, and have always been interesting to me. Unfortunately, when you have hundreds or thousands of cards it can be exceedingly difficult to keep track of the ones you have. It can also be a little scary taking the cards out if for some reason you need to look through them, especially when you have rarer cards that you would rather keep sealed away as to prevent damage. This can be quite an inconvenience for those who it matters to. As a result, I aim to make a small, easy-to-run app, which can store their cards on their computer instead of having to deal with the hassle of physical
+cards.
+
+<h4>How it works: </h4>
+to do
+<img src="System Diagram-1.png" alt="A descriptive summary of the image" width="250">
+<br>
+<h4>Tech Stack</h4>
+Language: Java <br>
+Libraries: I/O, awt, SwingUI, awt.color, util <br>
+External Applications: IntelliJ IDEA (for coding and running) <br>
+Data Storage: plaintext file 'data.txt' <br>
+
+
+<h4>How to Download and Run</h4>
+to do
+
+<h4>Roadmap:</h4>
+
+
+<h4>Demo:</h4>
+<a href = "https://youtu.be/GNxpEDGELO0?si=kwxs50XP0bSGIxF-">Link</a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<hr>
+final project for CS193
 Project Goal: Trading card games are very popular, especially games like Pokémon or MTG, and have always been interesting to me. Unfortunately, when you have hundreds or thousands of cards it can be exceedingly difficult to keep track of the ones you have. It can also be a little scary taking the cards out if for some reason you need to look through them, especially when you have rarer cards that you would rather keep sealed away as to prevent damage. This can be quite an inconvenience for those who it matters to.
 
 MVP Scope: My MVP will at have at minimum the following: User text entry for each card and Saving/Loading
+
+
+
+
+
+
 
 Schedule - (For V2.0+)
  UI/visuals
