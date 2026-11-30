@@ -13,7 +13,7 @@ Main.java - UI, button logic, sort and display helpers <br>
 data.txt - actual stored data from user<br>
 Card.java - card data, and toString/toData<br>
 Components.java - the swing components<br>
-<img src="System Diagram-1.png" alt="A descriptive summary of the image" width="250">
+<img src="Screenshot 2026-11-29 190934.png" alt="A descriptive summary of the image" width="250">
 <br>
 <h4>Tech Stack</h4>
 Language: Java <br>
