@@ -47,7 +47,7 @@ Prerequisites: IntelliJ IDEA (community version is okay), and a JDK version 26.0
       -> Working dir should be the project root <br>
         ->> Points elsewhere, then change it and click OK <br>
 <h4>Example Output:</h4>
-<img src="Screenshot 2026-11-29 184501.png alt="Example Output" width="400">
+<img src="Screenshot 2026-11-29 184501.png" alt="Example Output" width="400">
 (typed values: Name: Pikachu, Type: Electric, Damage: 40, Variant: Unlimited, Set: Base Set)
 For the schedule feature use the Sort by dropdown to sort by Name or Damage, Add and Del are disabled while sorted and choose None to re-enable them.
 
